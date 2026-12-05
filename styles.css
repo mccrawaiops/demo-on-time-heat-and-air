@@ -1,3 +1,4 @@
+/* McCrawAI Demo, (c) 2026 McCrawAI LLC. Unlicensed concept; not for use without a paid McCrawAI agreement. */
 @font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url('fonts/instrument-serif.woff2') format('woff2')}
 @font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400 700;font-display:swap;src:url('fonts/instrument-sans.woff2') format('woff2')}
 :root{--font-head:'Instrument Serif', Georgia, "Times New Roman", serif;--font-body:'Instrument Sans', system-ui, -apple-system, sans-serif;}
@@ -295,3 +296,15 @@ blockquote.review{margin:0}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .hero-bleed .hero-media img{transform:none}
 }
+
+
+/* McCrawAI Demo watermark: fixed page-wide diagonal overlay, never intercepts clicks */
+.wm-page{position:fixed;inset:0;z-index:9999;pointer-events:none}
+.wm-page::before,.wm-page::after{content:"";position:absolute;inset:0;pointer-events:none;background-repeat:repeat;background-size:340px 240px}
+.wm-page::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='240'%3E%3Ctext x='170' y='120' text-anchor='middle' transform='rotate(-32 170 120)' font-family='Helvetica,Arial,sans-serif' font-size='22' fill='%23141210'%3EMcCrawAI Demo%3C/text%3E%3C/svg%3E");opacity:.08}
+.wm-page::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='240'%3E%3Ctext x='170' y='120' text-anchor='middle' transform='rotate(-32 170 120)' font-family='Helvetica,Arial,sans-serif' font-size='22' fill='%23ffffff'%3EMcCrawAI Demo%3C/text%3E%3C/svg%3E");opacity:.08;transform:translate(1px,1px)}
+.wm-tag{display:block;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin:0 0 .6rem;opacity:.75}
+.hero-bleed .wm-tag{color:#f8f6f1;opacity:.85}
+.wm-k{opacity:.7;white-space:nowrap}
+img{-webkit-user-drag:none;user-select:none}
+@media print{.wm-page{position:absolute}}
